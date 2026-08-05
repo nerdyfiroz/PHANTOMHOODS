@@ -49,6 +49,13 @@ body {
   min-height: 100vh;
 }
 
+/* Keep long strings and headings from forcing sideways scroll on small screens */
+h1, h2, h3, h4, p, li, a, span, button, label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
 a { color: inherit; text-decoration: none; }
 ul { list-style: none; }
 img { display: block; max-width: 100%; }
@@ -86,6 +93,7 @@ body::after {
   padding: 0 24px;
   position: relative;
   z-index: 1;
+  min-width: 0;
 }
 
 /* ─── Utility ────────────────────────────────────── */
@@ -242,6 +250,15 @@ body::after {
   gap: 40px;
   padding: 120px 60px 80px;
   overflow: hidden;
+}
+
+.hero-content,
+.hero-nft-showcase,
+.about-grid,
+.gallery-grid,
+.wl-layout,
+.footer-inner {
+  min-width: 0;
 }
 
 .hero-bg-grid {
@@ -1464,6 +1481,7 @@ section { padding: 100px 0; position: relative; z-index: 1; }
     gap: 20px;
     width: 100%;
     max-width: 100vw;
+    min-height: auto;
     box-sizing: border-box;
   }
 
@@ -1515,15 +1533,17 @@ section { padding: 100px 0; position: relative; z-index: 1; }
     max-width: 100%;
     margin: 0 auto 24px;
     box-sizing: border-box;
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
   }
 
   .stat-item {
-    flex: 1;
     padding: 10px 4px;
     min-width: 0;
   }
+
+  .stat-divider { display: none; }
 
   .stat-num {
     font-size: clamp(12px, 3.8vw, 16px);
@@ -1561,10 +1581,10 @@ section { padding: 100px 0; position: relative; z-index: 1; }
 
   .about-features {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr;
     gap: 8px;
     width: 100%;
-    max-width: 340px;
+    max-width: 360px;
     margin: 0 auto;
   }
 
@@ -1573,9 +1593,7 @@ section { padding: 100px 0; position: relative; z-index: 1; }
     padding: 6px 8px;
     justify-content: center;
     text-align: center;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    white-space: normal;
   }
 
   /* Mobile: keep image artwork clean and unshadowed; Unranked displays in info bar below */
@@ -1583,13 +1601,124 @@ section { padding: 100px 0; position: relative; z-index: 1; }
   .gallery-card:active .gallery-card-overlay { opacity: 1; }
 
   .wl-tasks-panel, .wl-form-panel { padding: 20px 16px; border-radius: 14px; }
-  .task-item { flex-wrap: wrap; padding: 12px 14px; gap: 8px; }
+  .task-item {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .task-action-btn {
+    width: 100%;
+    justify-content: center;
+  }
 
   .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
 
   .footer-inner { grid-template-columns: 1fr; text-align: center; }
   .footer-brand p { margin: 14px auto 20px; }
   .footer-social { justify-content: center; }
+}
+
+@media (max-width: 480px) {
+  .container { padding: 0 12px; }
+
+  .hero-section {
+    padding: 78px 12px 36px;
+    gap: 16px;
+  }
+
+  .hero-badge {
+    font-size: 9px;
+    letter-spacing: 1.2px;
+    padding: 4px 10px;
+    margin-bottom: 14px;
+  }
+
+  .title-line-1,
+  .title-line-2 {
+    font-size: clamp(30px, 13vw, 40px);
+    letter-spacing: -0.5px;
+  }
+
+  .hero-sub {
+    font-size: 13px;
+    line-height: 1.55;
+    margin: 0 auto 18px;
+  }
+
+  .hero-nft-showcase {
+    height: 200px;
+  }
+
+  .showcase-ring { width: 170px; height: 170px; }
+  .ring-2 { width: 210px; height: 210px; }
+  .showcase-card { width: 116px; height: 116px; border-radius: 14px; }
+  .showcase-badge { font-size: 8px; padding: 2px 6px; }
+  .floating-card {
+    width: 56px;
+    height: 56px;
+  }
+
+  .hero-stats {
+    margin-bottom: 20px;
+  }
+
+  .stat-item {
+    padding: 8px 2px;
+  }
+
+  .stat-num {
+    font-size: 11px;
+  }
+
+  .stat-label {
+    font-size: 8px;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    width: 100%;
+    max-width: none;
+    padding: 12px 18px;
+    font-size: 10.5px;
+  }
+
+  section { padding: 84px 0; }
+  .section-header { margin-bottom: 42px; }
+  .section-tag { letter-spacing: 2px; }
+
+  .about-grid { gap: 24px; }
+  .about-lead { font-size: 16px; }
+  .about-body { font-size: 14px; }
+  .about-img-grid { max-width: 280px; gap: 10px; }
+
+  .gallery-grid { grid-template-columns: 1fr; }
+
+  .wl-tasks-panel,
+  .wl-form-panel {
+    padding: 18px 14px;
+  }
+
+  .task-info h4 { font-size: 13px; }
+  .task-info p { font-size: 11px; }
+
+  .form-header h3 { font-size: 18px; }
+  .form-header p { font-size: 12px; }
+
+  .footer-inner { gap: 28px; }
+  .footer-brand p { max-width: 100%; }
+}
+
+@media (max-width: 360px) {
+  .nav-inner { padding: 18px 14px; }
+  .logo-text { font-size: 13px; letter-spacing: 1.2px; }
+  .hero-stats { grid-template-columns: 1fr; border-radius: 14px; }
+  .stat-item { padding: 10px 8px; }
+  .stat-item + .stat-item { border-top: 1px solid var(--border); }
+  .stat-label { font-size: 9px; }
+  .floating-card { display: none; }
+  .scroll-indicator { display: none; }
 }
 
 /* ─── Animations: fade-in on scroll ─────────────── */

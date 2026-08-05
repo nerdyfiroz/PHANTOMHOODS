@@ -246,10 +246,10 @@ function renderOverview() {
 
   tbody.innerHTML = recent.map(e => `
     <tr>
-      <td class="cell-wallet" title="${escHtml(e.wallet)}">${truncate(e.wallet, 16)}</td>
-      <td class="cell-twitter">@${escHtml(e.twitter)}</td>
-      <td class="cell-date">${fmtDate(e.timestamp)}</td>
-      <td>${e.approved
+      <td class="cell-wallet" data-label="Wallet" title="${escHtml(e.wallet)}">${truncate(e.wallet, 16)}</td>
+      <td class="cell-twitter" data-label="Twitter">@${escHtml(e.twitter)}</td>
+      <td class="cell-date" data-label="Applied">${fmtDate(e.timestamp)}</td>
+      <td data-label="Status">${e.approved
         ? '<span class="badge badge-green">&#10003; Whitelisted</span>'
         : '<span class="badge badge-amber">Pending</span>'
       }</td>
@@ -292,19 +292,19 @@ function renderSubmissions() {
 
   tbody.innerHTML = list.map(e => `
     <tr>
-      <td class="cell-wallet" title="${escHtml(e.wallet)}">${truncate(e.wallet, 14)}</td>
-      <td class="cell-twitter">@${escHtml(e.twitter)}</td>
-      <td class="cell-link">
+      <td class="cell-wallet" data-label="Wallet" title="${escHtml(e.wallet)}">${truncate(e.wallet, 14)}</td>
+      <td class="cell-twitter" data-label="Twitter">@${escHtml(e.twitter)}</td>
+      <td class="cell-link" data-label="Comment Link">
         <a href="${escHtml(e.commentLink)}" target="_blank" rel="noopener" title="${escHtml(e.commentLink)}">
           ${truncate(e.commentLink, 28)}
         </a>
       </td>
-      <td class="cell-date">${fmtDate(e.timestamp)}</td>
-      <td>${e.approved
+      <td class="cell-date" data-label="Applied">${fmtDate(e.timestamp)}</td>
+      <td data-label="Status">${e.approved
         ? '<span class="badge badge-green">&#10003; Whitelisted</span>'
         : '<span class="badge badge-amber">Pending</span>'
       }</td>
-      <td>
+      <td data-label="Actions">
         <div class="row-actions">
           ${e.approved
             ? `<button class="row-btn row-btn-reject" onclick="toggleApprove('${e.id}', false)">Revoke</button>`

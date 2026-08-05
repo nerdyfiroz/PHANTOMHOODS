@@ -962,6 +962,13 @@ img { display: block; max-width: 100%; }
 .a-toast.success { color: var(--green); border-color: rgba(0,255,106,.25); }
 .a-toast.error   { color: var(--red);   border-color: rgba(239,68,68,.25); }
 
+/* Prevent long labels, URLs, and buttons from pushing content sideways */
+h1, h2, h3, h4, p, span, a, button, label, td, th {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
 /* ─── Responsive ─────────────────────────────────── */
 .sidebar-backdrop {
   display: none;
@@ -994,9 +1001,167 @@ img { display: block; max-width: 100%; }
 }
 
 @media (max-width: 600px) {
-  .login-card { padding: 28px 20px; }
+  .login-card {
+    width: min(100%, calc(100vw - 24px));
+    padding: 28px 18px;
+    border-radius: 14px;
+  }
+
+  .login-logo { gap: 8px; }
+  .login-title-block h1 { font-size: 20px; }
+
   .dash-content { padding: 16px; }
   .panel-hd { flex-direction: column; align-items: flex-start; }
   .panel-controls { width: 100%; }
   .ctrl-input { min-width: 0; width: 100%; }
+  .ctrl-select { width: 100%; }
+  .topbar-right { display: none; }
+
+  .task-mgmt-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .task-mgmt-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .task-mgmt-actions .row-btn {
+    flex: 1 1 120px;
+  }
+
+  .modal-overlay { padding: 12px; }
+  .modal-card { padding: 22px 16px; }
+
+  .a-toast {
+    width: calc(100vw - 24px);
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .data-table,
+  .data-table thead,
+  .data-table tbody,
+  .data-table tr,
+  .data-table th,
+  .data-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .data-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+  }
+
+  .data-table tbody tr {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+
+  .data-table td {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(0,255,106,.06);
+  }
+
+  .data-table td:last-child {
+    border-bottom: none;
+  }
+
+  .data-table td::before {
+    content: attr(data-label);
+    font-family: var(--font-d);
+    font-size: 10px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--text-3);
+    flex: 0 0 84px;
+  }
+
+  .cell-wallet,
+  .cell-twitter,
+  .cell-link,
+  .cell-date {
+    width: 100%;
+    text-align: right;
+    justify-content: flex-end;
+  }
+
+  .cell-link a {
+    max-width: 100%;
+    text-align: right;
+  }
+
+  .row-actions {
+    width: 100%;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+
+  .data-table td[data-label="Actions"] {
+    align-items: stretch;
+  }
+
+  .data-table td[data-label="Actions"]::before {
+    margin-top: 4px;
+  }
+
+  .data-table td[data-label="Actions"] .row-actions {
+    justify-content: flex-start;
+    width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .login-screen {
+    align-items: flex-start;
+    padding: 16px 0 20px;
+  }
+
+  .login-card {
+    margin-top: 48px;
+  }
+
+  .dash-topbar {
+    padding: 0 16px;
+  }
+
+  .stats-row { gap: 12px; }
+  .stat-card { padding: 16px; }
+  .stat-val { font-size: 24px; }
+
+  .export-card {
+    padding: 22px 18px;
+  }
+
+  .export-badge {
+    position: static;
+    align-self: flex-start;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .btn-g,
+  .btn-outline-g,
+  .btn-outline {
+    width: 100%;
+    justify-content: center;
+  }
 }
