@@ -171,7 +171,10 @@ function showLoginError(msg) {
 function switchTab(tab) {
   currentTab = tab;
   document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
-  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-pane').forEach(p => {
+    p.classList.remove('active');
+    p.classList.remove('hidden');
+  });
 
   const navEl = $(`nav${tab.charAt(0).toUpperCase() + tab.slice(1)}`);
   const paneEl = $(`tab${tab.charAt(0).toUpperCase() + tab.slice(1)}`);
