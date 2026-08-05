@@ -215,20 +215,12 @@
 ═══════════════════════════════════════════════════ */
 (function initGallery() {
   const images = [
-    { src: 'images/Phantoms.png'              },
-    { src: 'images/Phantom1s.png'             },
-    { src: 'images/Phantom2s.png'             },
-    { src: 'images/Phantomdd2s.png'           },
     { src: 'images/Phandftoms.png'            },
     { src: 'images/Phantcdffoms.png'          },
     { src: 'images/Phantffogfgms.png'         },
-    { src: 'images/Phantogfgms.png'           },
     { src: 'images/Phanvffggdfgfgtoms.png'    },
-    { src: 'images/Phanvgdfgfgtoms.png'       },
     { src: 'images/Phhhantffgfhogfgms.png'    },
     { src: 'images/Phhhantffogfgms.png'       },
-    { src: 'images/Phhhcvantffgfhogfgms.png'  },
-    { src: 'images/Phrgrhhcvantffgfhogfgms.png'},
   ];
 
   const grid = document.getElementById('galleryGrid');

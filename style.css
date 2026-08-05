@@ -820,7 +820,7 @@ section { padding: 100px 0; position: relative; z-index: 1; }
 
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
 }
 
@@ -1623,7 +1623,7 @@ section { padding: 100px 0; position: relative; z-index: 1; }
     justify-content: center;
   }
 
-  .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 
   .footer-inner { grid-template-columns: 1fr; text-align: center; }
   .footer-brand p { margin: 14px auto 20px; }
@@ -1703,7 +1703,7 @@ section { padding: 100px 0; position: relative; z-index: 1; }
   .about-body { font-size: 14px; }
   .about-img-grid { max-width: 280px; gap: 10px; }
 
-  .gallery-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   .wl-tasks-panel,
   .wl-form-panel {
