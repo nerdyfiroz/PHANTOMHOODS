@@ -346,7 +346,10 @@ async function loadTasks() {
   } catch { toast('Failed to load tasks.', 'error'); }
 }
 
+let currentTasksList = [];
+
 function renderTasksList(tasks) {
+  currentTasksList = tasks;
   $('tasksCount').textContent = `${tasks.length} task${tasks.length !== 1 ? 's' : ''}`;
 
   if (!tasks.length) {
@@ -363,7 +366,7 @@ function renderTasksList(tasks) {
         <a href="${escHtml(t.url)}" target="_blank" rel="noopener" class="task-mgmt-url">${escHtml(t.url)}</a>
       </div>
       <div class="task-mgmt-actions">
-        <button class="row-btn row-btn-approve" onclick="openEditModal(${JSON.stringify(JSON.stringify(t))})">Edit</button>
+        <button class="row-btn row-btn-approve" onclick="openEditModal('${t.id}')">Edit</button>
         <button class="row-btn row-btn-delete" onclick="deleteTask('${t.id}')">Delete</button>
       </div>
     </div>
@@ -415,8 +418,9 @@ async function deleteTask(id) {
 }
 
 /* ─── Edit Task Modal ────────────────────────────── */
-function openEditModal(taskJson) {
-  const t = JSON.parse(taskJson);
+function openEditModal(id) {
+  const t = currentTasksList.find(x => x.id === id);
+  if (!t) return;
   $('editTaskId').value    = t.id;
   $('editTaskTitle').value = t.title;
   $('editTaskUrl').value   = t.url;
