@@ -125,63 +125,6 @@
     }
   }
 
-  function loop() {
-    ctx.clearRect(0, 0, W, H);
-    drawEdges();
-    nodes.forEach(n => { n.update(); n.draw(); });
-    requestAnimationFrame(loop);
-  }
-  loop();
-})();
-
-/* ═══════════════════════════════════════════════════
-   NAVIGATION
-═══════════════════════════════════════════════════ */
-(function initNav() {
-  const navbar     = document.getElementById('navbar');
-  const hamburger  = document.getElementById('hamburger');
-  const mobileMenu = document.getElementById('mobileMenu');
-  if (!navbar) return;
-
-  window.addEventListener('scroll', () => {
-    navbar.classList.toggle('scrolled', window.scrollY > 40);
-  });
-
-  hamburger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
-
-  mobileMenu.querySelectorAll('.mobile-link').forEach(l =>
-    l.addEventListener('click', () => mobileMenu.classList.remove('open'))
-  );
-
-  // Active link highlight
-  const sections = document.querySelectorAll('section[id]');
-  const navLinks  = document.querySelectorAll('.nav-link');
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        navLinks.forEach(l =>
-          l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id)
-        );
-      }
-    });
-  }, { threshold: 0.4 });
-  sections.forEach(s => io.observe(s));
-})();
-
-/* ═══════════════════════════════════════════════════
-   COUNT-UP
-═══════════════════════════════════════════════════ */
-(function initCountUp() {
-  const els = document.querySelectorAll('.count-up');
-  const io  = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      const el = entry.target;
-      const target = parseInt(el.dataset.target, 10);
-      let curr = 0;
-      const step = Math.ceil(target / 80);
-      const iv = setInterval(() => {
-        curr = Math.min(curr + step, target);
         el.textContent = curr.toLocaleString();
         if (curr >= target) clearInterval(iv);
       }, 20);
@@ -269,35 +212,50 @@ async function initTasks() {
   if (!taskList) return;
 
   let tasks = DEFAULT_TASKS;
+
+  function renderTasks(list) {
+    totalTasks = list.length;
+    const sub = document.getElementById('tasksSub');
+    if (sub) sub.textContent = `Complete ALL ${totalTasks} tasks to be eligible`;
+
+    taskList.innerHTML = '';
+    list.forEach((task, i) => {
+      const item = document.createElement('div');
+      item.className = 'task-item';
+      item.id = `task-${task.id}`;
+      item.dataset.taskId = task.id;
+      item.innerHTML = `
+        <div class="task-num">${String(i + 1).padStart(2, '0')}</div>
+        <div class="task-info">
+          <h4>${escH(task.title)}</h4>
+          <p>${escH(task.desc)}</p>
+        </div>
+        <a href="${escH(task.url)}" target="_blank" rel="noopener" class="task-action-btn">
+          Go
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+        </a>
+        <div class="task-check hidden" id="check-${task.id}">&#10003;</div>
+      `;
+      taskList.appendChild(item);
+    });
+
+    updateProgress();
+  }
+
+  // Show the built-in defaults immediately so the UI is never stuck on a loading state.
+  renderTasks(tasks);
+
+  // Swap in API tasks when available, but keep the defaults if the API is empty or unreachable.
   try {
     const res = await fetch('/api/tasks');
-    if (res.ok) tasks = await res.json();
-  } catch { /* use defaults */ }
-
-  totalTasks = tasks.length;
-  const sub = document.getElementById('tasksSub');
-  if (sub) sub.textContent = `Complete ALL ${totalTasks} tasks to be eligible`;
-
-  taskList.innerHTML = '';
-  tasks.forEach((task, i) => {
-    const item = document.createElement('div');
-    item.className = 'task-item';
-    item.id = `task-${task.id}`;
-    item.dataset.taskId = task.id;
-    item.innerHTML = `
-      <div class="task-num">${String(i + 1).padStart(2, '0')}</div>
-      <div class="task-info">
-        <h4>${escH(task.title)}</h4>
-        <p>${escH(task.desc)}</p>
-      </div>
-      <a href="${escH(task.url)}" target="_blank" rel="noopener" class="task-action-btn">
-        Go
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
-      </a>
-      <div class="task-check hidden" id="check-${task.id}">&#10003;</div>
-    `;
-    taskList.appendChild(item);
-  });
+    if (res.ok) {
+      const apiTasks = await res.json();
+      if (Array.isArray(apiTasks) && apiTasks.length > 0) {
+        tasks = apiTasks;
+        renderTasks(tasks);
+      }
+    }
+  } catch { /* keep the defaults */ }
 
   // Mark task on external link click (after slight delay so tab opens)
   taskList.addEventListener('click', (e) => {
@@ -306,8 +264,6 @@ async function initTasks() {
     const item = btn.closest('.task-item');
     if (item) setTimeout(() => markTask(item.dataset.taskId), 600);
   });
-
-  updateProgress();
 }
 
 function markTask(taskId) {
