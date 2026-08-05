@@ -21,16 +21,17 @@ fi
 if [ ! -d ".git" ]; then
   echo "🔧 Initialising git..."
   git init
-  git config user.email "admin@phantomhoods.xyz"
-  git config user.name  "PHANTOMHOODS"
 fi
+
+git config user.email "admin@phantomhoods.xyz"
+git config user.name  "PHANTOMHOODS"
 
 # ── Stage & Commit ────────────────────────────────────────
 echo "➕ Staging all files..."
 git add .
 
 echo "📝 Committing..."
-git commit -m "Initial commit: PHANTOMHOODS NFT Collection with Admin Panel" || echo "(nothing to commit)"
+git commit -m "Update: Admin fixes, mobile overlay & responsive layout, Unranked badges" || echo "(nothing to commit)"
 
 # ── Remote & Push ─────────────────────────────────────────
 echo "🔗 Setting remote..."
@@ -42,4 +43,4 @@ git branch -M main
 git push -u origin main
 
 echo ""
-echo "✅ All done! https://github.com/nerdyfiroz/PHANTOMHOODS"
+echo "🎉 SUCCESS! All changes pushed to https://github.com/nerdyfiroz/PHANTOMHOODS"
