@@ -243,10 +243,10 @@
         <img src="${item.src}" alt="PHANTOMHOODS" loading="lazy" />
       </div>
       <div class="gallery-card-overlay">
-        <span class="overlay-id">Unrevealed</span>
+        <span class="overlay-id">Unranked</span>
       </div>
       <div class="gallery-card-info">
-        <span class="card-name">Unrevealed</span>
+        <span class="card-name">Unranked</span>
       </div>
     `;
     grid.appendChild(card);
