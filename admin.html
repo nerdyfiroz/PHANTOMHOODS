@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — PHANTOMHOODS</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+
+  <!-- ═══ LOGIN SCREEN ═══════════════════════════════ -->
+  <div id="loginScreen" class="login-screen">
+    <div class="login-bg-grid"></div>
+    <div class="login-glow-1"></div>
+    <div class="login-glow-2"></div>
+
+    <div class="login-card">
+      <div class="login-logo">
+        <span class="logo-icon">&#9672;</span>
+        <span class="logo-text">PHANTOMHOODS</span>
+      </div>
+      <div class="login-title-block">
+        <h1>Admin Panel</h1>
+        <p>Enter your admin credentials to continue</p>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <div class="login-field">
+          <label for="adminPassword">Admin Password</label>
+          <div class="login-input-wrap">
+            <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+            <input type="password" id="adminPassword" placeholder="••••••••••••" autocomplete="current-password" />
+            <button type="button" id="togglePwd" class="pwd-toggle" aria-label="Toggle password visibility">
+              <svg id="eyeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <span class="login-error hidden" id="loginError"></span>
+        </div>
+
+        <button type="submit" class="login-btn" id="loginBtn">
+          <span id="loginBtnText">
+            Access Dashboard
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </span>
+          <span id="loginBtnLoad" class="hidden">
+            <svg class="spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+            Verifying...
+          </span>
+        </button>
+      </form>
+
+      <a href="/" class="login-back">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Back to Main Site
+      </a>
+    </div>
+  </div>
+
+  <!-- ═══ DASHBOARD ══════════════════════════════════ -->
+  <div id="dashboard" class="dashboard hidden">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <span class="logo-icon">&#9672;</span>
+        <div class="brand-text">
+          <span class="brand-name">PHANTOMHOODS</span>
+          <span class="brand-label">Admin Console</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-tab="overview" id="navOverview">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Overview
+        </button>
+        <button class="nav-item" data-tab="submissions" id="navSubmissions">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+          Submissions
+          <span class="nav-badge hidden" id="pendingBadge">0</span>
+        </button>
+        <button class="nav-item" data-tab="tasks" id="navTasks">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+          Tasks
+        </button>
+        <button class="nav-item" data-tab="export" id="navExport">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="/" class="sidebar-footer-link" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+          Main Site
+        </a>
+        <button id="logoutBtn" class="logout-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+          Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="dash-main">
+      <!-- Top Bar -->
+      <header class="dash-topbar">
+        <button class="topbar-menu" id="sidebarToggle" aria-label="Toggle sidebar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="topbar-title" id="topbarTitle">Overview</div>
+        <div class="topbar-right">
+          <div class="admin-chip">
+            <div class="chip-dot"></div>
+            Admin
+          </div>
+        </div>
+      </header>
+
+      <!-- Content Area -->
+      <div class="dash-content">
+
+        <!-- ── Overview Tab ─────────────────────── -->
+        <div class="tab-pane active" id="tabOverview">
+          <div class="stats-row">
+            <div class="stat-card">
+              <div class="stat-icon-wrap">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+              </div>
+              <div class="stat-body">
+                <span class="stat-val" id="statTotal">—</span>
+                <span class="stat-lbl">Total Submissions</span>
+              </div>
+            </div>
+            <div class="stat-card green">
+              <div class="stat-icon-wrap">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div class="stat-body">
+                <span class="stat-val" id="statApproved">—</span>
+                <span class="stat-lbl">Whitelisted</span>
+              </div>
+            </div>
+            <div class="stat-card amber">
+              <div class="stat-icon-wrap">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div class="stat-body">
+                <span class="stat-val" id="statPending">—</span>
+                <span class="stat-lbl">Pending Review</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-hd">
+              <h2 class="panel-title">Recent Submissions</h2>
+              <button class="panel-action" onclick="switchTab('submissions')">View All</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="recentTable">
+                <thead>
+                  <tr>
+                    <th>Wallet</th>
+                    <th>Twitter</th>
+                    <th>Applied</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="recentBody">
+                  <tr><td colspan="4" class="empty-row">Loading...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Submissions Tab ──────────────────── -->
+        <div class="tab-pane hidden" id="tabSubmissions">
+          <div class="panel">
+            <div class="panel-hd">
+              <h2 class="panel-title">All Submissions</h2>
+              <div class="panel-controls">
+                <input type="text" id="searchInput" class="ctrl-input" placeholder="Search wallet or @handle..." />
+                <select id="filterStatus" class="ctrl-select">
+                  <option value="all">All Status</option>
+                  <option value="pending">Pending</option>
+                  <option value="approved">Whitelisted</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Wallet</th>
+                    <th>Twitter</th>
+                    <th>Comment Link</th>
+                    <th>Applied</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="submissionsBody">
+                  <tr><td colspan="6" class="empty-row">Loading...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Tasks Tab ────────────────────────── -->
+        <div class="tab-pane hidden" id="tabTasks">
+
+          <!-- Add Task Form -->
+          <div class="panel">
+            <div class="panel-hd">
+              <h2 class="panel-title">Add New Task</h2>
+            </div>
+            <div class="panel-body">
+              <form id="addTaskForm" novalidate>
+                <div class="form-row-2">
+                  <div class="form-grp">
+                    <label for="taskTitle" class="form-lbl">Task Title *</label>
+                    <input type="text" id="taskTitle" class="form-inp" placeholder="e.g. Follow on X (Twitter)" required />
+                  </div>
+                  <div class="form-grp">
+                    <label for="taskUrl" class="form-lbl">Task URL *</label>
+                    <input type="url" id="taskUrl" class="form-inp" placeholder="https://x.com/..." required />
+                  </div>
+                </div>
+                <div class="form-grp">
+                  <label for="taskDesc" class="form-lbl">Description</label>
+                  <input type="text" id="taskDesc" class="form-inp" placeholder="Brief description shown to users" />
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn-g" id="addTaskBtn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    Add Task
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Current Tasks -->
+          <div class="panel">
+            <div class="panel-hd">
+              <h2 class="panel-title">Current Tasks</h2>
+              <span class="panel-sub" id="tasksCount">Loading...</span>
+            </div>
+            <div class="panel-body" id="tasksList">
+              <div class="empty-state">Loading tasks...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Export Tab ───────────────────────── -->
+        <div class="tab-pane hidden" id="tabExport">
+          <div class="export-grid">
+            <div class="export-card">
+              <div class="export-icon-wrap">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </div>
+              <div class="export-info">
+                <h3>All Submissions</h3>
+                <p>Export every whitelist application — both pending and whitelisted entries.</p>
+                <div class="export-meta" id="exportAllMeta">— total records</div>
+              </div>
+              <button class="btn-outline-g" id="exportAllBtn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Download CSV
+              </button>
+            </div>
+
+            <div class="export-card featured">
+              <div class="export-badge">Recommended</div>
+              <div class="export-icon-wrap green">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div class="export-info">
+                <h3>Whitelisted Only</h3>
+                <p>Export only the approved / whitelisted wallet addresses — ready for mint.</p>
+                <div class="export-meta green" id="exportWlMeta">— whitelisted records</div>
+              </div>
+              <button class="btn-g" id="exportWlBtn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Download Whitelist CSV
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /.dash-content -->
+    </div><!-- /.dash-main -->
+  </div><!-- /#dashboard -->
+
+  <!-- Edit Task Modal -->
+  <div class="modal-overlay hidden" id="editTaskModal">
+    <div class="modal-card">
+      <div class="modal-hd">
+        <h3>Edit Task</h3>
+        <button class="modal-close" id="closeEditModal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="editTaskForm" novalidate>
+        <input type="hidden" id="editTaskId" />
+        <div class="form-grp">
+          <label for="editTaskTitle" class="form-lbl">Task Title *</label>
+          <input type="text" id="editTaskTitle" class="form-inp" required />
+        </div>
+        <div class="form-grp">
+          <label for="editTaskUrl" class="form-lbl">Task URL *</label>
+          <input type="url" id="editTaskUrl" class="form-inp" required />
+        </div>
+        <div class="form-grp">
+          <label for="editTaskDesc" class="form-lbl">Description</label>
+          <input type="text" id="editTaskDesc" class="form-inp" />
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn-outline" id="cancelEditTask">Cancel</button>
+          <button type="submit" class="btn-g">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="a-toast hidden" id="adminToast">
+    <span id="adminToastMsg"></span>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

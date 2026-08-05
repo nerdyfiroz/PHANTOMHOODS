@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "routes": [
+    { "src": "/admin", "dest": "/admin.html" },
+    {
+      "src": "/(.*)",
+      "headers": { "Cache-Control": "public, max-age=3600" },
+      "dest": "/$1"
+    }
+  ]
+}

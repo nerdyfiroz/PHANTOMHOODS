@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PHANTOMHOODS — The Legendary NFT Collection</title>
+  <meta name="description" content="PHANTOMHOODS is a limited NFT collection living on-chain. Join the rebellion — apply for the exclusive whitelist and claim your phantom identity." />
+  <meta property="og:title" content="PHANTOMHOODS — The Legendary NFT Collection" />
+  <meta property="og:description" content="A limited on-chain NFT collection. Apply for the whitelist and claim your phantom identity." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo">
+        <span class="logo-icon">&#9672;</span>
+        <span class="logo-text">PHANTOMHOODS</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#gallery" class="nav-link">Gallery</a></li>
+        <li><a href="#whitelist" class="nav-link">Whitelist</a></li>
+      </ul>
+      <a href="#whitelist" class="nav-cta">Apply Now</a>
+      <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-mobile" id="mobileMenu">
+      <a href="#home" class="mobile-link">Home</a>
+      <a href="#about" class="mobile-link">About</a>
+      <a href="#gallery" class="mobile-link">Gallery</a>
+      <a href="#whitelist" class="mobile-link">Whitelist</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero-section">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-glow-1"></div>
+    <div class="hero-glow-2"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        <span>Whitelist Now Open</span>
+      </div>
+      <h1 class="hero-title">
+        <span class="title-line-1">PHANTOM</span>
+        <span class="title-line-2">HOODS</span>
+      </h1>
+      <p class="hero-sub">The phantom rebellion begins on-chain.<br/>A limited collection of pixel outlaws taking over the chain.</p>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num count-up" data-target="2222">0</span>
+          <span class="stat-label">Total Supply</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num">TBA</span>
+          <span class="stat-label">Mint Price</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num">EVM</span>
+          <span class="stat-label">Blockchain</span>
+        </div>
+      </div>
+      <div class="hero-ctas">
+        <a href="#whitelist" class="btn-primary">
+          <span>Apply for Whitelist</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#gallery" class="btn-secondary">View Collection</a>
+      </div>
+    </div>
+
+    <div class="hero-nft-showcase">
+      <div class="showcase-ring"></div>
+      <div class="showcase-ring ring-2"></div>
+      <div class="showcase-card">
+        <img src="images/Phantoms.png" alt="PHANTOMHOODS #001" class="showcase-img" />
+        <div class="showcase-badge">#001</div>
+      </div>
+      <div class="floating-card card-left">
+        <img src="images/Phantom1s.png" alt="PHANTOMHOODS NFT" />
+        <span>#042</span>
+      </div>
+      <div class="floating-card card-right">
+        <img src="images/Phantom2s.png" alt="PHANTOMHOODS NFT" />
+        <span>#117</span>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <div class="scroll-dot"></div>
+      <span>Scroll to explore</span>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">// ABOUT THE COLLECTION</span>
+        <h2 class="section-title">Who Are The <span class="text-green">PhantomHoods?</span></h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p class="about-lead">They wear no crown, yet they rule the chain. Born from the shadows, PHANTOMHOODS are pixel outlaws defying the system — a brotherhood of anonymous rebels living on the blockchain forever.</p>
+          <p class="about-body">Each PhantomHood is a unique 1/1 pixel art character, hand-crafted and stored permanently on-chain. No two phantoms are the same. Their hoods glow in the dark, their identities sealed behind the veil of the chain.</p>
+          <div class="about-features">
+            <div class="feature-pill"><span class="pill-icon">&#9670;</span> Fully On-Chain</div>
+            <div class="feature-pill"><span class="pill-icon">&#9670;</span> 2,222 Unique Pieces</div>
+            <div class="feature-pill"><span class="pill-icon">&#9670;</span> EVM Compatible</div>
+            <div class="feature-pill"><span class="pill-icon">&#9670;</span> Community Governed</div>
+          </div>
+        </div>
+        <div class="about-visual">
+          <div class="about-img-grid">
+            <div class="about-img-item large"><img src="images/Phandftoms.png" alt="PhantomHood" /></div>
+            <div class="about-img-item"><img src="images/Phantcdffoms.png" alt="PhantomHood" /></div>
+            <div class="about-img-item"><img src="images/Phantffogfgms.png" alt="PhantomHood" /></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section id="gallery" class="gallery-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">// COLLECTION GALLERY</span>
+        <h2 class="section-title">The <span class="text-green">Phantom</span> Archives</h2>
+        <p class="section-desc">A glimpse into the rebellion. Each phantom carries a unique identity, forged on the chain.</p>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid"></div>
+
+      <div class="gallery-footer">
+        <p class="gallery-note">Full collection reveals at mint. <span class="text-green">2,222 unique phantoms</span> awaiting.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Whitelist Section -->
+  <section id="whitelist" class="whitelist-section">
+    <div class="wl-bg-glow"></div>
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">// WHITELIST APPLICATION</span>
+        <h2 class="section-title">Join The <span class="text-green">Rebellion</span></h2>
+        <p class="section-desc">Complete all tasks and submit your proof. Whitelist spots are limited.</p>
+      </div>
+
+      <div class="wl-layout">
+        <!-- Tasks Panel -->
+        <div class="wl-tasks-panel">
+          <h3 class="tasks-title">Required Tasks</h3>
+          <p class="tasks-sub" id="tasksSub">Complete all tasks to be eligible</p>
+
+          <div class="task-list" id="taskList">
+            <div class="tasks-loading">
+              <svg class="spin" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+              <span>Loading tasks...</span>
+            </div>
+          </div>
+
+          <div class="task-progress-bar">
+            <div class="progress-track">
+              <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+            <span class="progress-label" id="progressLabel">0 / 0 tasks completed</span>
+          </div>
+        </div>
+
+        <!-- Submission Form -->
+        <div class="wl-form-panel">
+          <div class="form-header">
+            <h3>Submit Your Proof</h3>
+            <p>Fill in your details after completing all tasks</p>
+          </div>
+
+          <form id="whitelistForm" novalidate>
+            <div class="form-group">
+              <label for="walletAddress" class="form-label">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+                EVM Wallet Address
+              </label>
+              <div class="input-wrapper">
+                <input type="text" id="walletAddress" name="walletAddress" class="form-input" placeholder="0x0000...0000" autocomplete="off" spellcheck="false" />
+                <div class="input-border-glow"></div>
+              </div>
+              <span class="field-error" id="walletError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="twitterUsername" class="form-label">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                X (Twitter) Username
+              </label>
+              <div class="input-wrapper with-prefix">
+                <span class="input-prefix">@</span>
+                <input type="text" id="twitterUsername" name="twitterUsername" class="form-input" placeholder="yourhandle" autocomplete="off" />
+                <div class="input-border-glow"></div>
+              </div>
+              <span class="field-error" id="twitterError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="commentLink" class="form-label">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+                Comment Link
+              </label>
+              <div class="input-wrapper">
+                <input type="url" id="commentLink" name="commentLink" class="form-input" placeholder="https://x.com/..." autocomplete="off" />
+                <div class="input-border-glow"></div>
+              </div>
+              <span class="field-error" id="commentError"></span>
+            </div>
+
+            <div class="form-tasks-reminder" id="tasksReminder">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+              <span>Please complete all 3 tasks before submitting</span>
+            </div>
+
+            <button type="submit" class="btn-submit" id="submitBtn">
+              <span class="btn-text-default">
+                Submit Application
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </span>
+              <span class="btn-text-loading hidden">
+                <svg class="spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+                Submitting...
+              </span>
+            </button>
+          </form>
+
+          <div class="form-success hidden" id="formSuccess">
+            <div class="success-icon">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <h3>You're In The Queue!</h3>
+            <p>Application received. We'll review and announce whitelist winners on our X account. Stay tuned!</p>
+            <div class="success-wallet" id="successWallet"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-glow"></div>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a href="#home" class="nav-logo footer-logo">
+            <span class="logo-icon">&#9672;</span>
+            <span class="logo-text">PHANTOMHOODS</span>
+          </a>
+          <p>A limited pixel art NFT collection born from the shadows. Join the rebellion.</p>
+          <div class="footer-social">
+            <a href="https://x.com/PHANTOMHOODS" target="_blank" rel="noopener" class="social-link" aria-label="X Twitter">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-links-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#whitelist">Whitelist</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-col">
+          <h4>Community</h4>
+          <ul>
+            <li><a href="https://x.com/PHANTOMHOODS" target="_blank" rel="noopener">X / Twitter</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 PHANTOMHOODS. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast hidden" id="toast">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+    <span id="toastMsg">Task marked complete!</span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
