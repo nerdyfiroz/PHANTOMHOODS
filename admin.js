@@ -79,19 +79,31 @@ document.addEventListener('DOMContentLoaded', () => {
     showLogin();
   });
 
-  // Sidebar toggle (mobile)
-  $('sidebarToggle').addEventListener('click', () => {
-    $('sidebar').classList.toggle('open');
+  const toggleSidebar = (show) => {
+    const sb = $('sidebar');
+    const bd = $('sidebarBackdrop');
+    const isOpen = show !== undefined ? show : !sb.classList.contains('open');
+    if (sb) sb.classList.toggle('open', isOpen);
+    if (bd) bd.classList.toggle('active', isOpen);
+  };
+
+  // Sidebar toggle (mobile three-bar button)
+  $('sidebarToggle').addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleSidebar();
   });
+
+  // Backdrop click closes sidebar
+  if ($('sidebarBackdrop')) {
+    $('sidebarBackdrop').addEventListener('click', () => toggleSidebar(false));
+  }
 
   // Nav items
   document.querySelectorAll('.nav-item[data-tab]').forEach(btn => {
-    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-  });
-
-  // Close sidebar on content click (mobile)
-  document.querySelector('.dash-main').addEventListener('click', () => {
-    $('sidebar').classList.remove('open');
+    btn.addEventListener('click', () => {
+      switchTab(btn.dataset.tab);
+      toggleSidebar(false);
+    });
   });
 
   // Search / filter for submissions

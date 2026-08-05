@@ -1469,13 +1469,9 @@ section { padding: 100px 0; position: relative; z-index: 1; }
   .about-features { justify-content: center; gap: 8px; }
   .feature-pill { font-size: 11px; padding: 5px 12px; }
 
-  /* Mobile: Always show overlay badge so Unranked is clear on touch devices */
-  .gallery-card-overlay {
-    opacity: 1;
-    background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 60%);
-    pointer-events: none;
-  }
-  .overlay-id { font-size: 10px; }
+  /* Mobile: keep image artwork clean and unshadowed; Unranked displays in info bar below */
+  .gallery-card-overlay { opacity: 0; }
+  .gallery-card:active .gallery-card-overlay { opacity: 1; }
 
   .wl-tasks-panel, .wl-form-panel { padding: 20px 16px; }
   .task-item { flex-wrap: wrap; padding: 12px 14px; }
