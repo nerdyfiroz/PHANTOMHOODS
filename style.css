@@ -1451,7 +1451,17 @@ section { padding: 100px 0; position: relative; z-index: 1; }
   .title-line-1, .title-line-2 { font-size: 48px; }
 
   .showcase-card { width: 150px; height: 150px; }
+  .showcase-badge { font-size: 9px; padding: 2px 7px; bottom: 6px; right: 6px; }
   .floating-card { width: 80px; height: 80px; }
+  .floating-card span { font-size: 8px; padding: 2px 0; }
+
+  /* Mobile: Always show overlay badge so Unranked is clear on touch devices */
+  .gallery-card-overlay {
+    opacity: 1;
+    background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .overlay-id { font-size: 10px; }
 
   .wl-tasks-panel, .wl-form-panel { padding: 24px 20px; }
   .task-item { flex-wrap: wrap; }
