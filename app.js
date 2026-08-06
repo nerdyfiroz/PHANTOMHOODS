@@ -184,12 +184,12 @@
 ═══════════════════════════════════════════════════ */
 (function initGallery() {
   const images = [
-    { src: 'images/Phanvffggdfgfgtoms.png'    },
-    { src: 'images/Phanvgdfgfgtoms.png'       },
-    { src: 'images/Phhhantffgfhogfgms.png'    },
-    { src: 'images/Phhhantffogfgms.png'       },
-    { src: 'images/Phhhcvantffgfhogfgms.png'  },
-    { src: 'images/Phrgrhhcvantffgfhogfgms.png' },
+    { src: 'gallery_img/Phantcdffoms.png'          },
+    { src: 'gallery_img/Phantom1001s.png'          },
+    { src: 'gallery_img/Phantom100s.png'           },
+    { src: 'gallery_img/Phanvffggdfgfgtoms.png'    },
+    { src: 'gallery_img/Phhhantffgfhogfgms.png'    },
+    { src: 'gallery_img/Phrgrhhcvantffgfhogfgms.png' },
   ];
 
   const grid = document.getElementById('galleryGrid');
