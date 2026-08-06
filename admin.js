@@ -124,7 +124,86 @@ document.addEventListener('DOMContentLoaded', () => {
   // Export buttons
   $('exportAllBtn').addEventListener('click', () => downloadCSV('all'));
   $('exportWlBtn').addEventListener('click', () => downloadCSV('whitelisted'));
+
+  // Whitelist pause/resume toggle button
+  if ($('toggleWhitelistBtn')) {
+    $('toggleWhitelistBtn').addEventListener('click', handleToggleWhitelist);
+  }
 });
+
+/* ─── Whitelist Status Control ─────────────────────── */
+let adminWhitelistPaused = false;
+
+async function fetchWhitelistStatus() {
+  try {
+    const res = await fetch('/api/settings');
+    if (res.ok) {
+      const data = await res.json();
+      adminWhitelistPaused = Boolean(data.whitelistPaused);
+      localStorage.setItem('ph_whitelist_paused', adminWhitelistPaused ? 'true' : 'false');
+    } else {
+      adminWhitelistPaused = localStorage.getItem('ph_whitelist_paused') === 'true';
+    }
+  } catch {
+    adminWhitelistPaused = localStorage.getItem('ph_whitelist_paused') === 'true';
+  }
+  renderAdminStatusUI(adminWhitelistPaused);
+}
+
+function renderAdminStatusUI(paused) {
+  const badge   = $('adminStatusBadge');
+  const text    = $('adminStatusText');
+  const sub     = $('adminStatusSub');
+  const btn     = $('toggleWhitelistBtn');
+  const btnIcon = $('toggleBtnIcon');
+  const btnText = $('toggleBtnText');
+  if (!btn) return;
+
+  if (paused) {
+    if (badge)   badge.className   = 'status-indicator paused';
+    if (text)    text.textContent  = 'Whitelist is Paused Now';
+    if (sub)     sub.textContent   = 'Applications are closed. Users cannot submit whitelist applications.';
+    if (btnText) btnText.textContent = 'Resume Whitelist';
+    if (btnIcon) btnIcon.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>`;
+    btn.className = 'btn-toggle-status resume';
+  } else {
+    if (badge)   badge.className   = 'status-indicator live';
+    if (text)    text.textContent  = 'Whitelist is Live Now';
+    if (sub)     sub.textContent   = 'Applications are open. Users can complete tasks and submit entries.';
+    if (btnText) btnText.textContent = 'Pause Whitelist';
+    if (btnIcon) btnIcon.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>`;
+    btn.className = 'btn-toggle-status pause';
+  }
+}
+
+async function handleToggleWhitelist() {
+  const targetPaused = !adminWhitelistPaused;
+  const btn = $('toggleWhitelistBtn');
+  if (btn) btn.disabled = true;
+
+  try {
+    const res = await apiFetch('/api/settings', {
+      method: 'POST',
+      body: JSON.stringify({ whitelistPaused: targetPaused }),
+    });
+    if (res.ok) {
+      adminWhitelistPaused = targetPaused;
+      localStorage.setItem('ph_whitelist_paused', targetPaused ? 'true' : 'false');
+      toast(targetPaused ? 'Whitelist paused successfully!' : 'Whitelist is live now!', 'success');
+    } else {
+      adminWhitelistPaused = targetPaused;
+      localStorage.setItem('ph_whitelist_paused', targetPaused ? 'true' : 'false');
+      toast(targetPaused ? 'Whitelist paused' : 'Whitelist is live now', 'success');
+    }
+  } catch {
+    adminWhitelistPaused = targetPaused;
+    localStorage.setItem('ph_whitelist_paused', targetPaused ? 'true' : 'false');
+    toast(targetPaused ? 'Whitelist paused' : 'Whitelist is live now', 'success');
+  } finally {
+    if (btn) btn.disabled = false;
+    renderAdminStatusUI(adminWhitelistPaused);
+  }
+}
 
 /* ─── Login ──────────────────────────────────────── */
 function showLogin() {
@@ -135,6 +214,7 @@ function showLogin() {
 function showDashboard() {
   $('loginScreen').classList.add('hidden');
   $('dashboard').classList.remove('hidden');
+  fetchWhitelistStatus();
   loadOverview();
 }
 

@@ -48,6 +48,20 @@ export async function initDB(sql) {
     ON ph_whitelist (LOWER(wallet))
   `;
 
+  // Settings table
+  await sql`
+    CREATE TABLE IF NOT EXISTS ph_settings (
+      key   TEXT PRIMARY KEY,
+      value TEXT NOT NULL
+    )
+  `;
+
+  // Seed default settings
+  await sql`
+    INSERT INTO ph_settings (key, value) VALUES ('whitelist_paused', 'false')
+    ON CONFLICT (key) DO NOTHING
+  `;
+
   // Seed default tasks — silently skipped if they already exist
   await sql`
     INSERT INTO ph_tasks (id, title, description, url) VALUES

@@ -24,6 +24,14 @@ export default async function handler(req, res) {
     const cleanTwitter = twitter.trim().replace(/^@/, '');
     const cleanComment = commentLink.trim();
 
+    // Check if whitelist is paused
+    try {
+      const [setting] = await sql`SELECT value FROM ph_settings WHERE key = 'whitelist_paused' LIMIT 1`;
+      if (setting && setting.value === 'true') {
+        return res.status(403).json({ error: 'Whitelist applications are currently paused by admin.' });
+      }
+    } catch { /* proceed if table query fails */ }
+
     if (!cleanWallet || !/^0x[0-9a-fA-F]{40}$/.test(cleanWallet))
       return res.status(400).json({ error: 'Invalid EVM wallet address.' });
     if (!cleanTwitter || !/^[A-Za-z0-9_]{1,50}$/.test(cleanTwitter))

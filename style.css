@@ -1788,3 +1788,68 @@ section { padding: 100px 0; position: relative; z-index: 1; }
 .fade-up:nth-child(3) { transition-delay: 0.2s; }
 .fade-up:nth-child(4) { transition-delay: 0.3s; }
 .fade-up:nth-child(5) { transition-delay: 0.4s; }
+
+/* ─── Whitelist Status & Paused Banner ──────────── */
+.hero-badge.paused {
+  border-color: rgba(255, 165, 0, 0.4);
+  background: rgba(255, 165, 0, 0.08);
+  color: #ffb74d;
+  box-shadow: 0 0 16px rgba(255, 165, 0, 0.2);
+}
+
+.badge-dot.paused {
+  background-color: #ff4d4d;
+  box-shadow: 0 0 8px #ff4d4d;
+}
+
+.wl-status-banner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: rgba(255, 80, 80, 0.08);
+  border: 1px solid rgba(255, 80, 80, 0.3);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  margin-bottom: 32px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 24px rgba(255, 50, 50, 0.12);
+}
+
+.wl-status-banner.hidden { display: none !important; }
+
+.status-banner-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 77, 77, 0.15);
+  border: 1px solid rgba(255, 77, 77, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ff4d4d;
+  flex-shrink: 0;
+}
+
+.status-banner-text h3 {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: #ff4d4d;
+  margin-bottom: 4px;
+  letter-spacing: 0.5px;
+}
+
+.status-banner-text p {
+  font-size: 13px;
+  color: var(--text-sec);
+  line-height: 1.5;
+}
+
+.wl-form-panel.paused-state {
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.fade-up:nth-child(3) { transition-delay: 0.2s; }
+.fade-up:nth-child(4) { transition-delay: 0.3s; }
+.fade-up:nth-child(5) { transition-delay: 0.4s; }

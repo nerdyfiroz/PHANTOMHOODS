@@ -329,6 +329,81 @@ function updateProgress() {
 initTasks();
 
 /* ═══════════════════════════════════════════════════
+   WHITELIST PAUSE / LIVE STATUS CONTROL
+═══════════════════════════════════════════════════ */
+let isWhitelistPaused = false;
+
+async function syncWhitelistStatus() {
+  try {
+    const res = await fetch('/api/settings');
+    if (res.ok) {
+      const data = await res.json();
+      isWhitelistPaused = Boolean(data.whitelistPaused);
+      localStorage.setItem('ph_whitelist_paused', isWhitelistPaused ? 'true' : 'false');
+    } else {
+      isWhitelistPaused = localStorage.getItem('ph_whitelist_paused') === 'true';
+    }
+  } catch {
+    isWhitelistPaused = localStorage.getItem('ph_whitelist_paused') === 'true';
+  }
+
+  applyWhitelistStatusUI(isWhitelistPaused);
+}
+
+function applyWhitelistStatusUI(paused) {
+  const heroBadge = document.getElementById('heroBadge');
+  const badgeDot  = document.getElementById('badgeDot');
+  const badgeText = document.getElementById('badgeText');
+  const banner    = document.getElementById('wlPausedBanner');
+  const form      = document.getElementById('whitelistForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const formPanel = document.querySelector('.wl-form-panel');
+
+  if (badgeText) badgeText.textContent = paused ? 'Whitelist Is Paused' : 'Whitelist Now Open';
+  if (badgeDot)  badgeDot.className   = paused ? 'badge-dot paused'    : 'badge-dot';
+  if (heroBadge) heroBadge.className  = paused ? 'hero-badge paused'   : 'hero-badge';
+
+  if (banner) {
+    banner.classList.toggle('hidden', !paused);
+  }
+
+  if (formPanel) {
+    formPanel.classList.toggle('paused-state', paused);
+  }
+
+  if (form) {
+    const inputs = form.querySelectorAll('input');
+    inputs.forEach(el => {
+      if (paused) {
+        el.setAttribute('disabled', 'disabled');
+      } else {
+        el.removeAttribute('disabled');
+      }
+    });
+  }
+
+  if (submitBtn) {
+    submitBtn.disabled = paused;
+    const defText = submitBtn.querySelector('.btn-text-default');
+    if (defText) {
+      if (paused) {
+        defText.innerHTML = `<span>Whitelist is Paused Now</span>`;
+      } else {
+        defText.innerHTML = `Submit Application <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>`;
+      }
+    }
+  }
+}
+
+syncWhitelistStatus();
+window.addEventListener('storage', (e) => {
+  if (e.key === 'ph_whitelist_paused') {
+    isWhitelistPaused = e.newValue === 'true';
+    applyWhitelistStatusUI(isWhitelistPaused);
+  }
+});
+
+/* ═══════════════════════════════════════════════════
    WHITELIST FORM
 ═══════════════════════════════════════════════════ */
 (function initForm() {
@@ -348,6 +423,11 @@ initTasks();
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     clearErrors();
+
+    if (isWhitelistPaused) {
+      showToast('Whitelist is paused now.');
+      return;
+    }
 
     const wallet  = document.getElementById('walletAddress').value.trim();
     const twitter = document.getElementById('twitterUsername').value.trim();

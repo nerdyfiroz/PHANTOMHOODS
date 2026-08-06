@@ -128,6 +128,24 @@
 
         <!-- ── Overview Tab ─────────────────────── -->
         <div class="tab-pane active" id="tabOverview">
+
+          <!-- Whitelist Control Card -->
+          <div class="status-control-panel" id="statusControlPanel">
+            <div class="status-panel-info">
+              <div class="status-indicator live" id="adminStatusBadge">
+                <span class="status-dot-pulse"></span>
+                <span id="adminStatusText">Whitelist is Live Now</span>
+              </div>
+              <p class="status-subtext" id="adminStatusSub">Users can complete tasks and submit whitelist applications.</p>
+            </div>
+            <button class="btn-toggle-status" id="toggleWhitelistBtn">
+              <span id="toggleBtnIcon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+              </span>
+              <span id="toggleBtnText">Pause Whitelist</span>
+            </button>
+          </div>
+
           <div class="stats-row">
             <div class="stat-card">
               <div class="stat-icon-wrap">

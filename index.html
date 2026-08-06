@@ -58,9 +58,9 @@
     <div class="hero-glow-2"></div>
 
     <div class="hero-content">
-      <div class="hero-badge">
-        <span class="badge-dot"></span>
-        <span>Whitelist Now Open</span>
+      <div class="hero-badge" id="heroBadge">
+        <span class="badge-dot" id="badgeDot"></span>
+        <span id="badgeText">Whitelist Now Open</span>
       </div>
       <h1 class="hero-title">
         <span class="title-line-1">PHANTOM</span>
@@ -148,7 +148,18 @@
       <div class="section-header">
         <span class="section-tag">// WHITELIST APPLICATION</span>
         <h2 class="section-title">Join The <span class="text-green">Rebellion</span></h2>
-        <p class="section-desc">Complete all tasks and submit your proof. Whitelist spots are limited.</p>
+        <p class="section-desc" id="wlSectionDesc">Complete all tasks and submit your proof. Whitelist spots are limited.</p>
+      </div>
+
+      <!-- Whitelist Paused Status Banner -->
+      <div class="wl-status-banner hidden" id="wlPausedBanner">
+        <div class="status-banner-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="10" y1="15" x2="10" y2="9"/><line x1="14" y1="15" x2="14" y2="9"/></svg>
+        </div>
+        <div class="status-banner-text">
+          <h3>Whitelist is Paused Now</h3>
+          <p>Applications are currently closed by the team. Follow our official X account for live reopening announcements.</p>
+        </div>
       </div>
 
       <div class="wl-layout">
