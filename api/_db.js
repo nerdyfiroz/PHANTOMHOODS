@@ -67,13 +67,13 @@ export async function initDB(sql) {
     INSERT INTO ph_tasks (id, title, description, url) VALUES
       ('1', 'Follow on X (Twitter)',
        'Follow the official PHANTOMHOODS account on X / Twitter.',
-       'https://x.com/PHANTOMHOODS'),
+       'https://x.com/Phantom_hoods'),
       ('2', 'Like & Retweet Pinned Post',
        'Like and retweet the pinned post on our X profile.',
-       'https://x.com/PHANTOMHOODS'),
+       'https://x.com/Phantom_hoods'),
       ('3', 'Comment on the Tweet',
        'Drop a comment on the pinned tweet. Copy your comment link for proof.',
-       'https://x.com/PHANTOMHOODS')
+       'https://x.com/Phantom_hoods')
     ON CONFLICT (id) DO NOTHING
   `;
 }

@@ -224,9 +224,9 @@ const tasksDone  = new Set();
 let   totalTasks = 0;
 
 const DEFAULT_TASKS = [
-  { id: '1', title: 'Follow on X (Twitter)',     desc: 'Follow the official PHANTOMHOODS account on X.', url: 'https://x.com/PHANTOMHOODS' },
-  { id: '2', title: 'Like & Retweet Pinned Post',desc: 'Like and retweet the pinned post on our X profile.', url: 'https://x.com/PHANTOMHOODS' },
-  { id: '3', title: 'Comment on the Tweet',      desc: 'Drop a comment and copy your comment link for proof.', url: 'https://x.com/PHANTOMHOODS' },
+  { id: '1', title: 'Follow on X (Twitter)',     desc: 'Follow the official PHANTOMHOODS account on X.', url: 'https://x.com/Phantom_hoods' },
+  { id: '2', title: 'Like & Retweet Pinned Post',desc: 'Like and retweet the pinned post on our X profile.', url: 'https://x.com/Phantom_hoods' },
+  { id: '3', title: 'Comment on the Tweet',      desc: 'Drop a comment and copy your comment link for proof.', url: 'https://x.com/Phantom_hoods' },
 ];
 
 function escH(str) {

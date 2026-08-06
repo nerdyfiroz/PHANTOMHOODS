@@ -51,8 +51,10 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 input, select, textarea { font-family: inherit; }
 img { display: block; max-width: 100%; }
 
-/* ─── Utility ────────────────────────────────────── */
+/* ─── Utility & Tab Panes ────────────────────────── */
 .hidden { display: none !important; }
+.tab-pane { display: none; }
+.tab-pane.active { display: block; }
 .spin { animation: spinAnim 0.9s linear infinite; }
 @keyframes spinAnim { to { transform: rotate(360deg); } }
 
