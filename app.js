@@ -125,6 +125,32 @@
     }
   }
 
+  function frame() {
+    ctx.clearRect(0, 0, W, H);
+    nodes.forEach(n => { n.update(); n.draw(); });
+    drawEdges();
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+
+/* ═══════════════════════════════════════════════════
+   COUNT-UP ANIMATION
+═══════════════════════════════════════════════════ */
+(function initCountUp() {
+  const els = document.querySelectorAll('.count-up');
+  if (!els.length) return;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const target = parseInt(el.dataset.target, 10);
+      if (isNaN(target)) return;
+      let curr = 0;
+      const step = Math.max(1, Math.ceil(target / 120));
+      const iv = setInterval(() => {
+        curr += step;
+        if (curr >= target) curr = target;
         el.textContent = curr.toLocaleString();
         if (curr >= target) clearInterval(iv);
       }, 20);
